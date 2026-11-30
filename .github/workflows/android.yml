@@ -23,13 +23,17 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Extract source ZIP
+        run: |
+          unzip -q BEK_CLUB_3.7.9_SOURCE.zip -d source
+
       - name: Build APK
         run: |
-          cd BILYARD_PRO_ULTRA_3.0
+          cd source/BILYARD_PRO_ULTRA_3.0
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BEK-CLUB-APK
-          path: BILYARD_PRO_ULTRA_3.0/app/build/outputs/apk/debug/app-debug.apk
+          path: source/BILYARD_PRO_ULTRA_3.0/app/build/outputs/apk/debug/app-debug.apk
